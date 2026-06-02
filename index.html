@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>장단 따라잡기</title>
+<style>
+body{
+font-family:Arial;
+text-align:center;
+background:#f4f4f4;
+}
+.box{
+margin-top:50px;
+}
+.pattern{
+font-size:50px;
+margin:30px;
+}
+button{
+padding:15px 30px;
+font-size:20px;
+margin:10px;
+}
+#score{
+font-size:30px;
+color:blue;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h1>🎵 장단 따라잡기!</h1>
+<p>스페이스바를 눌러 장단을 따라하세요</p>
+
+<div class="pattern" id="pattern">
+덩 덕 쿵 덕
+</div>
+
+<button onclick="playBeat()">
+장단 듣기
+</button>
+
+<div>
+점수 :
+<span id="score">0</span>
+</div>
+
+</div>
+
+<script>
+
+let score=0;
+let audioCtx;
+
+function beep(){
+
+if(!audioCtx){
+audioCtx=new AudioContext();
+}
+
+let osc=audioCtx.createOscillator();
+
+osc.connect(audioCtx.destination);
+
+osc.frequency.value=400;
+
+osc.start();
+
+osc.stop(audioCtx.currentTime+0.1);
+
+}
+
+function playBeat(){
+
+let count=0;
+
+let interval=setInterval(()=>{
+
+beep();
+
+count++;
+
+if(count>=4){
+clearInterval(interval);
+}
+
+},700);
+
+}
+
+document.addEventListener(
+"keydown",
+function(e){
+
+if(e.code==="Space"){
+
+score++;
+
+document.getElementById("score").innerText=score;
+
+}
+
+}
+);
+
+</script>
+
+</body>
+</html>
